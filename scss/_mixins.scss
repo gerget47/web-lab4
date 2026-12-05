@@ -1,0 +1,14 @@
+@use 'variables' as v;
+
+@mixin row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid v.$focus;
+    outline-offset: 2px;
+  }
+}

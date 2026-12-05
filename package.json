@@ -1,0 +1,14 @@
+{
+  "name": "lab4-todo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "yarn build:sass && yarn build:tailwind",
+    "build:sass": "sass --no-source-map --style compressed scss/main.scss sass/styles.css",
+    "build:tailwind": "tailwindcss -i tailwind/input.css -o tailwind/styles.css --minify"
+  },
+  "devDependencies": {
+    "sass": "1.108.2",
+    "tailwindcss": "3.4.17"
+  }
+}

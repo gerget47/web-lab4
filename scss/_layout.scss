@@ -1,0 +1,39 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.5 v.$font-stack;
+}
+
+h1, h2, p { margin: 0; }
+
+.app {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 16px;
+
+  @media (min-width: v.$mobile-limit) { padding: 32px; }
+
+  &__header, &__toolbar {
+    @include m.row;
+    margin-bottom: 16px;
+  }
+
+  &__header {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title { font-size: 24px; }
+  &__toolbar { align-items: end; }
+
+  &__search {
+    display: block;
+    flex: 1 1 192px;
+    min-width: 0;
+  }
+}

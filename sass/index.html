@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач — лабораторная №4</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="../js/script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">Список задач</h1>
+      <button class="button" id="theme-button" type="button" aria-pressed="false">Тёмная тема</button>
+    </header>
+
+    <div class="app__toolbar">
+      <label class="app__search">Поиск по названию
+        <input class="field" id="search" type="search">
+      </label>
+      <button class="button" id="add-task" type="button">Добавить задачу</button>
+    </div>
+
+    <ul class="tasks" id="tasks" aria-label="Задачи"></ul>
+    <p id="empty" role="status">Задач пока нет.</p>
+  </main>
+
+  <template id="task-template">
+    <li class="task">
+      <label class="task__label">
+        <input class="task__checkbox" type="checkbox">
+        <span class="task__title" data-task-title></span>
+      </label>
+      <div class="task__actions">
+        <button class="button" type="button" data-edit>Редактировать</button>
+        <button class="button" type="button" data-delete>Удалить</button>
+      </div>
+    </li>
+  </template>
+
+  <dialog class="dialog" id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form">
+      <h2 class="dialog__title" id="dialog-title">Новая задача</h2>
+      <label>Название задачи
+        <input class="field" id="title" type="text" maxlength="120" required autofocus>
+      </label>
+      <p class="dialog__status" id="form-status" role="alert" hidden></p>
+      <div class="dialog__actions">
+        <button class="button" type="submit">Сохранить</button>
+        <button class="button" id="cancel" type="button">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

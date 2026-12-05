@@ -1,0 +1,85 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.button, .field {
+  @include m.focus-ring;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+  padding: 8px 12px;
+}
+
+.button {
+  cursor: pointer;
+  &:hover { background: var(--hover); }
+}
+
+.field {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.tasks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  > li + li { margin-top: 8px; }
+}
+
+.task {
+  @include m.row;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+
+  &__label {
+    display: flex;
+    flex: 1 1 192px;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  &__checkbox {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 4px 0 0;
+    accent-color: v.$focus;
+  }
+
+  &__title {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  &__actions { @include m.row; }
+}
+
+.dialog {
+  width: calc(100% - 32px);
+  max-width: 400px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--surface);
+
+  &::backdrop { background: rgb(0 0 0 / 50%); }
+  &__title { margin-bottom: 8px; font-size: 20px; }
+  &__status { margin-top: 8px; }
+
+  &__actions {
+    @include m.row;
+    margin-top: 16px;
+  }
+}
+
+.line-through { text-decoration: line-through; }
